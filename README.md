@@ -94,3 +94,9 @@ php database/install.php
 4. Hosting panelinden PHP **8.2 / 8.3 / 8.4** seçin ve video yüklemeleri için `upload_max_filesize` / `post_max_size` değerlerini ihtiyacınıza göre artırın.
 5. SSL aktif olduktan sonra `.htaccess` içindeki HTTPS yönlendirmesini açın (veya panelden 301 HTTPS yönlendirmesini etkinleştirin).
 6. İlk girişten sonra **Yönetim Paneli → Site & Hakkımda** bölümünden site başlığı, biyografi, sosyal medya linkleri ve yönetici şifrenizi güncelleyin.
+
+---
+
+## Lisans
+
+Bu proje tamamen açık kaynaklıdır ve [MIT Lisansı](LICENSE) altında sunulmaktadır; dilediğiniz gibi kullanabilir, değiştirebilir ve paylaşabilirsiniz.
