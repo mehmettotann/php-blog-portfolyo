@@ -163,6 +163,22 @@ $interestsText = implode(', ', array_map('strval', $interests));
         </div>
     </section>
 
+    <!-- robots.txt & Arama Motoru Kuralları -->
+    <section class="admin-card">
+        <div class="admin-card-head" style="margin-bottom:0.75rem;">
+            <div>
+                <h2 style="margin:0;">robots.txt &amp; Engelli Klasörler</h2>
+                <p class="muted-text small-note">Arama motorları ve yapay zeka botlarının taramasını istemediğiniz klasör veya yolları buradan yönetebilirsiniz.</p>
+            </div>
+            <a href="/robots.txt" target="_blank" class="btn btn-secondary btn-xs">/robots.txt Görüntüle ↗</a>
+        </div>
+        <div class="form-group">
+            <label for="s-robots-disallow">Engellenecek Yollar (<code>Disallow</code>) <span class="hint-inline">Her satıra bir klasör veya yol yazın</span></label>
+            <textarea id="s-robots-disallow" name="robots_disallow_paths" rows="4" style="font-family:var(--font-mono);font-size:0.86rem;" placeholder="/gizli-klasor/&#10;/arsiv/&#10;/gecici/"><?= Helpers::e((string) ($settings['robots_disallow_paths'] ?? '')) ?></textarea>
+            <small class="muted-text"><code>Disallow: /admin/</code> ve <code>Sitemap</code> satırları otomatik eklenir; başına <code>/</code> koymayı unutsanız bile sistem otomatik düzeltir.</small>
+        </div>
+    </section>
+
     <!-- Yönetici Şifre Değişikliği -->
     <section class="admin-card">
         <h2>Yönetici Şifresi Güncelle <span class="hint-inline">(İsteğe bağlı)</span></h2>

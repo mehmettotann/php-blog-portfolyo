@@ -758,6 +758,31 @@ final class SiteController
         $base = $this->baseUrl();
         echo "User-agent: *\n";
         echo "Disallow: /admin/\n";
+
+        $rawPaths = trim((string) Helpers::setting('robots_disallow_paths', ''));
+        if ($rawPaths !== '') {
+            $seen = ['/admin/' => true, '/admin' => true];
+            foreach (preg_split('/\r\n|\r|\n/', $rawPaths) ?: [] as $line) {
+                $path = trim($line);
+                if ($path === '' || str_starts_with($path, '#')) {
+                    continue;
+                }
+                $path = (string) preg_replace('/^disallow\s*:\s*/i', '', $path);
+                $path = (string) preg_replace('/[\x00-\x20\x7F]+/', '', $path);
+                if ($path === '') {
+                    continue;
+                }
+                if (!str_starts_with($path, '/')) {
+                    $path = '/' . $path;
+                }
+                if (isset($seen[$path])) {
+                    continue;
+                }
+                $seen[$path] = true;
+                echo "Disallow: {$path}\n";
+            }
+        }
+
         echo "Sitemap: {$base}/sitemap.xml\n";
     }
 

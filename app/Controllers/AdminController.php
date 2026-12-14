@@ -895,6 +895,33 @@ final class AdminController
         }
         Helpers::saveSetting('social_links', json_encode($socials, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '{}');
 
+        // robots.txt custom Disallow paths (one path per line)
+        $robotsRaw = (string) ($_POST['robots_disallow_paths'] ?? '');
+        $robotsLines = preg_split('/\r\n|\r|\n/', $robotsRaw) ?: [];
+        $cleanRobotsPaths = [];
+        foreach ($robotsLines as $line) {
+            $path = trim($line);
+            if ($path === '' || str_starts_with($path, '#')) {
+                continue;
+            }
+            // Strip accidental "Disallow:" prefix if pasted directly from a robots.txt
+            $path = (string) preg_replace('/^disallow\s*:\s*/i', '', $path);
+            // Remove control characters and whitespace inside paths
+            $path = (string) preg_replace('/[\x00-\x20\x7F]+/', '', $path);
+            if ($path === '') {
+                continue;
+            }
+            if (!str_starts_with($path, '/')) {
+                $path = '/' . $path;
+            }
+            // /admin/ is always enforced automatically
+            if ($path === '/admin' || $path === '/admin/') {
+                continue;
+            }
+            $cleanRobotsPaths[$path] = $path;
+        }
+        Helpers::saveSetting('robots_disallow_paths', implode("\n", array_values($cleanRobotsPaths)));
+
         // Optional admin password update
         $currentPassword = (string) ($_POST['current_password'] ?? '');
         $newPassword = (string) ($_POST['new_password'] ?? '');
