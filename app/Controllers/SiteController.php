@@ -754,7 +754,9 @@ final class SiteController
 
     public function robots(): void
     {
+        LiteSpeed::noCache();
         header('Content-Type: text/plain; charset=UTF-8');
+        header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
         $base = $this->baseUrl();
         echo "User-agent: *\n";
         echo "Disallow: /admin/\n";
