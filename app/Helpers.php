@@ -177,6 +177,9 @@ final class Helpers
      */
     public static function getFlashes(): array
     {
+        if (session_status() !== PHP_SESSION_ACTIVE && !isset($_COOKIE['mt_session'])) {
+            return [];
+        }
         Auth::startSession();
         $flashes = $_SESSION['_flashes'] ?? [];
         unset($_SESSION['_flashes']);
